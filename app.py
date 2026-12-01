@@ -20,6 +20,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import db
+import login
 
 pd.set_option("styler.render.max_elements", 5_000_000)
 
@@ -205,6 +206,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# ---- Login (mesmo padrao do Dashboard de Compras) ----
+login.exigir_login(LOGO_PATH)
+
 # ---- Sidebar: periodo ----
 hoje = dt.date.today()
 inicio_mes = hoje.replace(day=1)
@@ -287,6 +291,8 @@ with st.sidebar:
     with st.expander("Detalhes da conexão"):
         for k, v in db.connection_summary().items():
             st.caption(f"**{k}:** {v}")
+    st.divider()
+    login.botao_sair()
 
 # ---- Filtros (mesma semantica do Smart View) ----
 # Transportadora: filtra os documentos de frete (as vendas continuam todas).
